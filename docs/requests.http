@@ -1,0 +1,35 @@
+### Listar
+GET http://localhost:8080/api/oficinas
+
+### Buscar por id
+GET http://localhost:8080/api/oficinas/1
+
+### Buscar inexistente (404)
+GET http://localhost:8080/api/oficinas/999
+
+### Criar (201)
+POST http://localhost:8080/api/oficinas
+Content-Type: application/json
+
+{ "nomeOficina": "Quimica", "tutor": "Elisa", "sala": "Lab 3", "vagasMaximas": 2 }
+
+### Criar invalido (400)
+POST http://localhost:8080/api/oficinas
+Content-Type: application/json
+
+{ "nomeOficina": "", "tutor": "Elisa", "sala": "Lab 3", "vagasMaximas": 0 }
+
+### Atualizar
+PUT http://localhost:8080/api/oficinas/1
+Content-Type: application/json
+
+{ "nomeOficina": "Reforco de Matematica", "tutor": "Ana", "sala": "Lab 1", "vagasMaximas": 30 }
+
+### Inscrever (200)
+POST http://localhost:8080/api/oficinas/1/inscrever
+
+### Inscrever em oficina lotada (409) - id 3 ja nasce lotada
+POST http://localhost:8080/api/oficinas/3/inscrever
+
+### Excluir (204)
+DELETE http://localhost:8080/api/oficinas/4

@@ -1,3 +1,1 @@
-# duplas
-1.
-2.
+Endry e Gabriel Ferreira
